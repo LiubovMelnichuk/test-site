@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Тест з математики</title>
+</head>
+<body>
+    <h2>Тест з математики</h2>
+    <form id="quizForm">
+        <p>1. Скільки буде 7 + 5?</p>
+        <input type="radio" name="q1" value="10"> 10<br>
+        <input type="radio" name="q1" value="12"> 12<br>
+        <input type="radio" name="q1" value="14"> 14<br>
+
+        <p>2. Скільки сторін у трикутника?</p>
+        <input type="radio" name="q2" value="4"> 4<br>
+        <input type="radio" name="q2" value="3"> 3<br>
+        <input type="radio" name="q2" value="5"> 5<br>
+
+        <br>
+        <button type="button" onclick="checkAnswers()">Перевірити</button>
+    </form>
+
+    <div id="result"></div>
+
+    <script>
+        function checkAnswers() {
+            let score = 0;
+            if (document.querySelector('input[name="q1"]:checked')?.value === "12") score++;
+            if (document.querySelector('input[name="q2"]:checked')?.value === "3") score++;
+
+            document.getElementById("result").innerHTML = `Ваш результат: ${score}/2`;
+        }
+    </script>
+</body>
+</html>
